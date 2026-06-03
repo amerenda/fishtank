@@ -1,0 +1,19 @@
+services:
+  rimworld-fishtank:
+    build: .
+    image: rimworld-fishtank
+    container_name: rimworld-fishtank
+    ports:
+      - "8765:9876"
+    restart: 'no'
+    volumes:
+      # RimWorld game install directory — mount the host's game files
+      - ./rimworld:/opt/RimWorld:ro
+      # Game data: saves, configs, logs
+      - rimworld-data:/home/rimworld/.local/share/RimWorld
+      # Steam Workshop content (optional)
+      - rimworld-workshop:/home/rimworld/.local/share/Steam/steamapps/workshop/content
+
+volumes:
+  rimworld-data:
+  rimworld-workshop:
